@@ -10,12 +10,27 @@ what happens when a user enters a code or follows a verification link.
 
 ## Quick start
 
-Use Node.js 22, 24 or 26 with npm. From the project root, install dependencies,
-check TypeScript and list the Chromium tests. These commands require no browser
-installation or mailbox credentials.
+Use Node.js 22, 24 or 26 with npm. The repository includes a configuration
+template, [`.env.example`](.env.example). Git ignores your local `.env` file.
+On macOS or Linux, run these commands from the project root to install
+dependencies and create `.env` next to `package.json` without overwriting
+an existing file.
 
 ```bash
 npm ci
+test -e .env || cp -n .env.example .env
+```
+
+Keep the default `BASE_URL` for Canary. You can leave the Gmail settings
+unchanged for the checks and form validation test below. Before running
+any other test, follow the [Gmail setup guide](#gmail). In `.env`, set
+`GMAIL_USER` to the test inbox address without a `+tag` and
+`GMAIL_APP_PASSWORD` to the Google App Password without spaces.
+
+Check TypeScript and list the Chromium tests. Neither command requires
+a browser installation.
+
+```bash
 npm run typecheck
 npm run test:chromium -- --list --reporter=list
 ```
@@ -41,7 +56,7 @@ Create `.env` in the project root, next to `package.json` and
 command from the project root. It preserves any existing `.env` file.
 
 ```bash
-cp -n .env.example .env
+test -e .env || cp -n .env.example .env
 ```
 
 ### Gmail
