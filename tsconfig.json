@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "types": ["node", "@playwright/test"],
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["config/**/*.ts", "const-data/**/*.ts", "src/**/*.ts", "tests/**/*.ts", "playwright.config.ts"]
+}

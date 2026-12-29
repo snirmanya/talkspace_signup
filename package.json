@@ -1,0 +1,32 @@
+{
+  "name": "talkspace_signup",
+  "version": "1.0.0",
+  "description": "Talkspace signup QA assignment using Playwright and TypeScript",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:all": "playwright test --project=\"*\"",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:report": "allure serve allure-results",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0 || ^26.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "allure-playwright": "3.17.0",
+    "imapflow": "2.15.2",
+    "parse5": "8.1.1",
+    "postal-mime": "4.3.1",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,59 @@
+# Dependencies and package-manager caches
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+
+# Local IDE settings
+.idea/
+.vscode/
+
+# Local environment and secrets; safe template stays trackable
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# Playwright output and authentication state
+playwright-report/
+allure-results/
+allure-report/
+test-results/
+blob-report/
+playwright/.cache/
+.playwright/
+.auth/
+playwright/.auth/
+auth-state/
+storage-state*.json
+storageState*.json
+traces/
+videos/
+screenshots/
+artifacts/
+trace*.zip
+*.webm
+
+# Build, coverage, logs, and temporary files
+dist/
+build/
+coverage/
+.nyc_output/
+.cache/
+*.tsbuildinfo
+*.log
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
