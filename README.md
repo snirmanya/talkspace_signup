@@ -196,6 +196,17 @@ An incorrect subject therefore appears as a content failure. See
 [email integration](architecture.md#email-integration) for message selection,
 reconnection and parsing.
 
+### Additional test coverage (not implemented)
+
+The ten scenarios above do not include dedicated tests for the following areas.
+
+- **Database Testing** - Check that repeated registration leaves a single account record and that verification updates the correct record.
+- **Security Testing** - Review session expiration and the protection of credentials and verification codes in application logs.
+- **Performance Testing** - Measure registration response times and verification email delivery times under an agreed workload.
+- **Mobile & Responsive Testing** - Check that users can enter a code and reach the verification controls with the on-screen keyboard open in both orientations.
+- **Localization Testing** - Check form labels, validation messages and verification emails for each supported language and region.
+- **Resilience & Recovery Testing** - Check whether users can resume signup after a connection loss without creating a duplicate account.
+
 ## Reporting and diagnostics
 
 ### Local Allure report
