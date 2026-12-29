@@ -20,8 +20,10 @@ test.use({ primarySession: 'signup' });
 /**
  * Existing Email Registration
  *
- * 1. Register and verify a new user.
- * 2. Register again with the same email in a clean session.
+ * The base inbox address does not need a Talkspace account.
+ *
+ * 1. Register and verify a new user with a unique tagged email address.
+ * 2. Attempt registration again with that same tagged address in a clean session.
  * 3. Verify the link notice and absence of code inputs.
  * 4. Validate the existing account notification.
  * 5. Follow Sign in and verify the login page.
