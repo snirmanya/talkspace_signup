@@ -35,14 +35,22 @@ export class SignupFormVerification {
     await softExpect(error, `${field} error message`).toHaveText(message);
   }
 
-  async verifyPassword(value: string, strength: string, error?: string): Promise<void> {
-    // Keep the input out of assertion diffs, including the over-limit sample.
+  // Compare privately and skip feedback checks if the field changed or truncated the sample.
+  private async verifyFullSample(field: 'email' | 'password', value: string): Promise<boolean> {
+    const input = this.signup[`${field}Input`];
     const previousErrors = test.info().errors.length;
-    await softExpect.poll(async () => await this.signup.passwordInput.inputValue() === value,
-      'The password field contains the full sample').toBe(true);
-    // Feedback for a truncated or changed sample cannot verify the intended password.
-    if (test.info().errors.length > previousErrors) return;
+    await softExpect.poll(async () => await input.inputValue() === value,
+      `The ${field} field contains the full sample`).toBe(true);
+    return test.info().errors.length === previousErrors;
+  }
 
+  async verifyEmail(value: string, valid: boolean): Promise<void> {
+    if (!await this.verifyFullSample('email', value)) return;
+    await this.verifyFieldError('email', valid ? undefined : SignupPageText.errors.email);
+  }
+
+  async verifyPassword(value: string, strength: string, error?: string): Promise<void> {
+    if (!await this.verifyFullSample('password', value)) return;
     await softExpect(this.signup.passwordStrength, 'Strength feedback is visible').toBeVisible();
     await softExpect(this.signup.passwordStrength, 'Strength rating matches the sample').toHaveText(strength);
     await this.verifyFieldError('password', error);

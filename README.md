@@ -174,7 +174,7 @@ fresh browser context.
 | ID | Scenario | What the test checks |
 | --- | --- | --- |
 | 01 | [Signup and login](tests/signup/signup_e2e.spec.ts) | Both codes work and a clean login session returns to **Start intake**. |
-| 02 | [Form validation](tests/signup/signup_validation.spec.ts) | The form enforces password and country-specific state rules. Correcting a field preserves other valid values. |
+| 02 | [Form validation](tests/signup/signup_validation.spec.ts) | The form checks 12 email formats, password strength and country-specific state rules. Correcting a field preserves other valid values. |
 | 03 | [Existing email](tests/signup/signup_existing_email.spec.ts) | Registering the same tagged address again prompts the user to sign in. The email link opens the login form. |
 | 04 | [Resend code](tests/signup/signup_resend_code.spec.ts) | A distinct second message arrives and its code opens the provider introduction. |
 | 05 | [Change email](tests/signup/signup_update_email.spec.ts) | The new address receives a verification link that works in a fresh session. |
@@ -183,6 +183,14 @@ fresh browser context.
 | 08 | [Previous code after resend](tests/signup/signup_previous_code.spec.ts) | The first code is rejected before expiry and the replacement completes verification. |
 | 09 | [Cancel email change](tests/signup/signup_cancel_email_update.spec.ts) | Cancel restores the original address and code fields. [Known issue · XFAIL](#known-issues-and-limitations) |
 | 10 | [Lead email](tests/signup/signup_lead_email.spec.ts) | The first Lead email arrives within six minutes after **Start intake** becomes available, with the expected content and links. |
+
+### Email field validation
+
+After submitting the empty form, Test 02 alternates six valid and six invalid
+[email samples](src/data/signup-validation.ts). Each step checks that the field
+retains the full input and that the form shows or clears the expected error.
+The form flags a domain without an extension even when the browser accepts its
+syntax. The test never submits an address or accesses a mailbox.
 
 ### Email verification
 

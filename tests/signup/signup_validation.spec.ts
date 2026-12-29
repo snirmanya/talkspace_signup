@@ -6,7 +6,7 @@ import { SignupFormVerification } from '../../src/verifications/signup-form.veri
 
 const { errors, strength } = SignupPageText;
 
-const { mixed, invalidEmail, invalidNickname, email, nickname } = signupValidationData;
+const { mixed, emailFormats, invalidEmail, invalidNickname, email, nickname } = signupValidationData;
 const boundaries = mixed.repeat(5);
 const compositions = [
   ['lowercase letters', mixed.toUpperCase()],
@@ -18,13 +18,14 @@ const compositions = [
 /**
  * Registration Validation and Error Recovery
  *
- * 1. Verify required field validation.
- * 2. Verify Country and State dependency.
- * 3. Verify invalid email and nickname handling.
- * 4. Verify password policy and strength.
- * 5. Correct invalid fields individually.
- * 6. Verify State selection persistence.
- * 7. Verify error recovery and data preservation.
+ * 1. Submit only the empty form and verify required errors and focus.
+ * 2. Verify how Country controls the State field and its error.
+ * 3. Alternate six valid and six invalid email formats and check the field feedback.
+ * 4. Verify browser detection of malformed email and the nickname format error.
+ * 5. Verify password length, composition and strength.
+ * 6. Correct the email and nickname independently.
+ * 7. Verify the selected state persists across country changes.
+ * 8. Confirm all errors clear and valid values persist without submitting again.
  */
 test('signup_validation', { tag: TestTags.REGRESSION }, async ({ page, logger }) => {
   const signup = new SignupPage(page, logger);
@@ -62,6 +63,16 @@ test('signup_validation', { tag: TestTags.REGRESSION }, async ({ page, logger })
   await test.step('Verify the State error disappears in the UK and returns in the US', async () => {
     await switchToUKAndBack();
     await form.verifyErrors(required);
+  });
+
+  await test.step('Verify email formats and domain validation', async () => {
+    // The browser accepts a domain without an extension, but the form shows an error.
+    for (const [description, value, valid] of emailFormats) {
+      await test.step(`Verify the email field ${valid ? 'accepts' : 'rejects'} ${description}`, async () => {
+        await signup.enterEmail(value);
+        await form.verifyEmail(value, valid);
+      });
+    }
   });
 
   await test.step('Verify malformed email and nickname feedback', async () => {
